@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Pharma Team - Integrated Medical Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: #05070d;
+  scroll-behavior: smooth;
+}
+
+/* الخلفية المتحركة البرمجية المحدثة باللون الأخضر النيوني الزمردي */
+.bg {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #10b98125 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: move 25s linear infinite;
+  z-index: -1;
+}
+@keyframes move {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-200px, -200px); }
+}
+
+@keyframes tech-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: tech-spin 20s linear infinite;
+}
+
+.card {
+  background: linear-gradient(145deg, #0b1220, #070a12);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glow {
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+}
+
+/* إخفاء شريط التمرير للـ Nav */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* تأثير الظهور التدريجي الفخم مع السكرول */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<div class="bg"></div>
+
+<!-- HEADER UPDATED WITH PHARMA TEAM BRAND -->
+<header class="fixed top-0 w-full bg-black/60 backdrop-blur-xl p-4 z-50 border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.8)] transition-all duration-300">
+  <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+    
+    <div class="flex items-center gap-3 group cursor-pointer">
+      <!-- Custom SVG Logo for Pharma Team -->
+      <div class="relative w-10 h-10 flex items-center justify-center bg-emerald-500/10 rounded-xl border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.15)] group-hover:border-emerald-400 group-hover:shadow-[0_0_20px_rgba(52,211,153,0.4)] transition-all duration-300">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-6 h-6 drop-shadow-[0_0_6px_rgba(52,211,153,0.8)]">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#10b981" stroke-width="5" stroke-dasharray="12 8" class="animate-spin-slow" />
+          <path d="M35 75 V 25 H 55 C 68 25, 68 45, 55 45 H 35" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M45 45 H 58 L 64 35 L 72 60 L 78 45 H 90" fill="none" stroke="#06b6d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="35" cy="25" r="4.5" fill="#22c55e" />
+        </svg>
+        <span class="absolute inset-0 rounded-xl bg-emerald-500/10 blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+      </div>
+      
+      <div class="flex flex-col text-right">
+        <span class="text-white font-black text-xl tracking-wider font-sans leading-none uppercase">
+          PHARMA <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300 drop-shadow-[0_0_10px_rgba(52,211,153,0.3)]">TEAM</span>
+        </span>
+        <span class="text-[9px] text-gray-500 font-bold tracking-widest uppercase mt-0.5 group-hover:text-emerald-400 transition-colors">Medical System</span>
+      </div>
+    </div>
+    
+    <nav class="flex items-center gap-5 lg:gap-7 text-xs sm:text-sm font-bold overflow-x-auto max-w-full pb-2 md:pb-0 no-scrollbar whitespace-nowrap scroll-smooth">
+      <a href="#home" class="relative pb-1 text-emerald-400 transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-full after:bg-emerald-400 after:shadow-[0_0_8px_#10b981]">الرئيسية</a>
+      <a href="#stats" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">الإحصائيات</a>
+      <a href="#alerts" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">التنبيهات</a>
+      <a href="#doctors" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">الدكاترة</a>
+      <a href="#pharmacy" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">الصيدلية</a>
+      <a href="#booking" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">الحجز</a>
+      <a href="#med-directory" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">الدليل الطبي</a>
+      <a href="#contact" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">اتصل بنا</a>
+      <a href="#profile" class="relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]">بروفايلي</a>
+    </nav>
+    
+  </div>
+</header>
+
+<section id="home" class="relative pt-44 pb-20 text-center px-4 overflow-hidden max-w-4xl mx-auto">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+  
+  <div class="relative z-10">
+    <span class="inline-flex items-center gap-1.5 bg-emerald-500/5 border border-emerald-500/20 text-emerald-400 text-xs px-3 py-1 rounded-full font-medium mb-4 tracking-wide">
+      ⚡ Pharma Team Platform — بنظام التحكم الذكي المتكامل
+    </span>
+    <h1 class="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-emerald-300 tracking-tight leading-tight uppercase">
+      Pharma Team Platform
+    </h1>
+    <p class="text-gray-400 mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+      النظام البرمجي المتكامل لإدارة العيادات والمخازن الطبية الذكية. تم تصميمه بواجهة عصرية متناسقة تضمن سهولة التحكم وتجربة مستخدم متميزة تفاعلية بالكامل.
+    </p>
+    
+    <div class="mt-8 flex justify-center items-center gap-4 flex-wrap">
+      <a href="#booking" class="bg-emerald-500 text-black font-bold px-6 py-2.5 rounded-lg shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all text-sm">
+        حجز موعد الآن
+      </a>
+      <a href="#pharmacy" class="bg-white/5 hover:bg-white/10 border border-white/10 px-6 py-2.5 rounded-lg font-medium text-gray-300 hover:text-white transition-all text-sm">
+        تصفح المخزن الطبي
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="stats" class="p-6 max-w-6xl mx-auto reveal">
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div class="card p-6 rounded-xl text-center glow">
+      <p class="text-3xl text-emerald-300 font-bold mb-1">+150K</p>
+      <p class="text-gray-400 text-sm">مشاهدات المنصة</p>
+    </div>
+    <div class="card p-6 rounded-xl text-center glow">
+      <p class="text-3xl text-emerald-300 font-bold mb-1">+65K</p>
+      <p class="text-gray-400 text-sm">إعجابات المستخدمين</p>
+    </div>
+    <div class="card p-6 rounded-xl text-center glow">
+      <p class="text-3xl text-emerald-300 font-bold mb-1" id="stats-bookings-count">2</p>
+      <p class="text-gray-400 text-sm">إجمالي الحجوزات النشطة</p>
+    </div>
+    <div class="card p-6 rounded-xl text-center glow">
+      <p class="text-3xl text-green-400 font-bold mb-1" id="stats-sales">1,480 ج.م</p>
+      <p class="text-gray-400 text-sm">إيرادات المخزن اليومية</p>
+    </div>
+  </div>
+</section>
+
+<section id="alerts" class="p-6 max-w-6xl mx-auto reveal">
+  <h2 class="text-3xl font-bold text-emerald-300 mb-6 border-r-4 border-emerald-500 pr-3">⚠️ لوحة الإشعارات الذكية للنظام</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-red-500/10 border border-red-500/20 p-4 rounded-xl flex items-start gap-3">
+      <span class="text-xl">🚨</span>
+      <div>
+        <h4 class="font-bold text-red-400 text-sm">نقص حاد في المخزون</h4>
+        <p class="text-gray-400 text-xs mt-1">منتج "CeraVe Moisturizing Cream" شارف على النفاذ (المتبقي 3 قطع فقط).</p>
+      </div>
+    </div>
+    <div class="bg-yellow-500/10 border border-yellow-500/20 p-4 rounded-xl flex items-start gap-3">
+      <span class="text-xl">⚠️</span>
+      <div>
+        <h4 class="font-bold text-yellow-400 text-sm">تعديل جدول عيادة</h4>
+        <p class="text-gray-400 text-xs mt-1">اعتذار طارئ من د. محمود خالد (عيادة القلب) عن موعد السبت القادم.</p>
+      </div>
+    </div>
+    <div class="bg-green-500/10 border border-green-500/20 p-4 rounded-xl flex items-start gap-3">
+      <span class="text-xl">✅</span>
+      <div>
+        <h4 class="font-bold text-green-400 text-sm">تحديث قاعدة البيانات</h4>
+        <p class="text-gray-400 text-xs mt-1">تمت مزامنة حركات المبيعات اليومية وجرد الصيدلية تلقائياً بنجاح.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="doctors" class="p-6 max-w-6xl mx-auto reveal">
+  <h2 class="text-3xl font-bold text-emerald-300 mb-6 border-r-4 border-emerald-500 pr-3">👨‍⚕️ طاقم أطباء العيادات</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    
+    <div class="card p-4 rounded-xl flex flex-col items-center text-center">
+      <img src="https://cdn.phototourl.com/free/2026-07-09-a52f4dde-ae6b-406b-84b7-ba90814cac72.jpg" class="rounded-xl w-full h-48 object-cover mb-3" alt="دكتور باطنة">
+      <h3 class="text-lg font-bold">د. أحمد علي</h3>
+      <p class="text-emerald-400 text-xs mt-1">إخصائي الباطنة والجهاز الهضمي</p>
+      <p class="text-gray-400 text-[11px] mt-2 bg-white/5 px-2 py-1 rounded w-full">🕒 السبت والاثنين: 5م - 10م</p>
+    </div>
+
+    <div class="card p-4 rounded-xl flex flex-col items-center text-center">
+      <img src="https://cdn.phototourl.com/free/2026-07-09-b7333473-d44b-493b-8b62-417c276c1daf.png" class="rounded-xl w-full h-48 object-cover mb-3" alt="دكتورة أطفال">
+      <h3 class="text-lg font-bold">د. سارة محمد</h3>
+      <p class="text-emerald-400 text-xs mt-1">إخصائي طب الأطفال وحديثي الولادة</p>
+      <p class="text-gray-400 text-[11px] mt-2 bg-white/5 px-2 py-1 rounded w-full">🕒 الأحد والأربعاء: 2م - 6م</p>
+    </div>
+
+    <div class="card p-4 rounded-xl flex flex-col items-center text-center">
+      <img src="https://cdn.phototourl.com/free/2026-07-09-182da2ac-751a-460d-881c-519a010102bc.jpg" class="rounded-xl w-full h-48 object-cover mb-3" alt="دكتور عظام">
+      <h3 class="text-lg font-bold">د. كريم حسن</h3>
+      <p class="text-emerald-400 text-xs mt-1">استشاري جراحة العظام والمفاصل</p>
+      <p class="text-gray-400 text-[11px] mt-2 bg-white/5 px-2 py-1 rounded w-full">🕒 الثلاثاء والخميس: 6م - 11م</p>
+    </div>
+
+    <div class="card p-4 rounded-xl flex flex-col items-center text-center">
+      <img src="https://cdn.phototourl.com/free/2026-07-09-1791757b-a541-4b93-9e26-97cb02026b5c.jpg" class="rounded-xl w-full h-48 object-cover mb-3" alt="دكتور قلب">
+      <h3 class="text-lg font-bold">د. محمود خالد</h3>
+      <p class="text-emerald-400 text-xs mt-1">إخصائي جراحة القلب والأوعية</p>
+      <p class="text-gray-400 text-[11px] mt-2 bg-white/5 px-2 py-1 rounded w-full">🕒 السبت والأربعاء: 4م - 9م</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="pharmacy" class="p-6 max-w-6xl mx-auto reveal">
+  <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6 border-r-4 border-emerald-500 pr-3">
+    <h2 class="text-3xl font-bold text-emerald-300">💊 مخزن الأدوية ومستحضرات التجميل الذكي</h2>
+    
+    <div class="flex gap-2 flex-wrap text-xs">
+      <button onclick="filterPharmacy('all')" class="bg-emerald-500 text-black px-3 py-1.5 rounded font-bold transition-all" id="btn-all">الكل</button>
+      <button onclick="filterPharmacy('meds')" class="bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded transition-all text-gray-300" id="btn-meds">الأدوية</button>
+      <button onclick="filterPharmacy('cosmetics')" class="bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded transition-all text-gray-300" id="btn-cosmetics">المستحضرات</button>
+    </div>
+  </div>
+
+  <div class="max-w-md mb-6">
+    <input id="pharmacy-search" onkeyup="searchPharmacy()" placeholder="🔍 ابحث عن منتج داخل المخزن الحقيقي..." class="w-full p-2 rounded bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 text-sm">
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="pharmacy-grid">
+
+    <div class="card p-4 rounded-xl flex flex-col justify-between item-product" data-category="meds">
+      <div>
+        <img src="https://cdn.phototourl.com/free/2026-07-09-0a53fd33-2960-4591-a023-34a64678a334.jpg" class="rounded-xl w-full h-40 object-cover mb-3" alt="مسكن بنادول">
+        <span class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded">أدوية ومسكنات</span>
+        <p class="font-bold text-md mt-1 product-name">Panadol Extra (بنادول)</p>
+      </div>
+      <div class="mt-4">
+        <div class="flex justify-between items-center text-xs mb-2">
+          <p class="text-gray-400">المخزون: 120 علبة</p>
+          <p class="text-emerald-300 font-bold product-price">45.00 ج.م</p>
+        </div>
+        <button onclick="sellProduct(45)" class="w-full bg-emerald-500/10 hover:bg-emerald-500 hover:text-black py-1.5 rounded transition-all text-xs font-bold text-emerald-400">تسجيل حركة بيع سريع</button>
+      </div>
+    </div>
+
+    <div class="card p-4 rounded-xl flex flex-col justify-between item-product" data-category="meds">
+      <div>
+        <img src="https://cdn.phototourl.com/free/2026-07-09-3b477b70-3432-46ed-875e-76b488658b0a.jpg" class="rounded-xl w-full h-40 object-cover mb-3" alt="مضاد حيوي">
+        <span class="text-[10px] bg-red-500/10 text-red-400 px-2 py-0.5 rounded">مضادات حيوية</span>
+        <p class="font-bold text-md mt-1 product-name">Augmentin 1g (أوجمنتين)</p>
+      </div>
+      <div class="mt-4">
+        <div class="flex justify-between items-center text-xs mb-2">
+          <p class="text-gray-400">المخزون: 45 علبة</p>
+          <p class="text-emerald-300 font-bold product-price">115.00 ج.م</p>
+        </div>
+        <button onclick="sellProduct(115)" class="w-full bg-emerald-500/10 hover:bg-emerald-500 hover:text-black py-1.5 rounded transition-all text-xs font-bold text-emerald-400">تسجيل حركة بيع سريع</button>
+      </div>
+    </div>
+
+    <div class="card p-4 rounded-xl flex flex-col justify-between item-product" data-category="cosmetics">
+      <div>
+        <img src="https://cdn.phototourl.com/free/2026-07-09-2d721659-884a-497e-b39d-e478dc756acf.jpg" class="rounded-xl w-full h-40 object-cover mb-3" alt="كريم سيرافي">
+        <span class="text-[10px] bg-pink-500/10 text-pink-400 px-2 py-0.5 rounded">مستحضرات عناية وتجميل</span>
+        <p class="font-bold text-md mt-1 product-name">CeraVe Moisturizing Cream</p>
+      </div>
+      <div class="mt-4">
+        <div class="flex justify-between items-center text-xs mb-2">
+          <p class="text-red-400 font-bold">المخزون: 3 قطع (ناقص)</p>
+          <p class="text-emerald-300 font-bold product-price">390.00 ج.م</p>
+        </div>
+        <button onclick="sellProduct(390)" class="w-full bg-emerald-500/10 hover:bg-emerald-500 hover:text-black py-1.5 rounded transition-all text-xs font-bold text-emerald-400">تسجيل حركة بيع سريع</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="booking" class="p-6 max-w-6xl mx-auto flex flex-col items-center reveal">
+  <div class="w-full max-w-md">
+    <h2 class="text-3xl font-bold text-emerald-300 mb-6 border-r-4 border-emerald-500 pr-3 self-start">📅 حجز موعد جديد للبوابة</h2>
+    <div class="card p-6 rounded-xl glow w-full">
+      <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-1">اسم المريض</label>
+        <input id="input-patient-name" placeholder="أدخل اسم المريض الثنائي" class="w-full p-2.5 rounded bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition-colors">
+      </div>
+      <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-1">العيادة المطلوبة</label>
+        <select id="input-clinic" class="w-full p-2.5 rounded bg-white/5 border border-white/10 text-white focus:outline-none focus:border-emerald-500 transition-colors">
+          <option class="bg-[#0b1220]" value="">اختر العيادة...</option>
+          <option class="bg-[#0b1220]" value="عيادة الباطنة">عيادة الباطنة - د. أحمد علي</option>
+          <option class="bg-[#0b1220]" value="عيادة الأطفال">عيادة الأطفال - د. سارة محمد</option>
+          <option class="bg-[#0b1220]" value="عيادة العظام">عيادة العظام - د. كريم حسن</option>
+          <option class="bg-[#0b1220]" value="عيادة القلب">عيادة القلب - د. محمود خالد</option>
+        </select>
+      </div>
+      <div class="mb-5">
+        <label class="block text-xs text-gray-400 mb-1">تاريخ الكشف</label>
+        <input id="input-date" type="date" class="w-full p-2.5 rounded bg-white/5 border border-white/10 text-white focus:outline-none focus:border-emerald-500 transition-colors">
+      </div>
+      <button id="btn-submit-booking" class="bg-emerald-500 text-black font-bold w-full py-2.5 rounded glow hover:bg-emerald-400 transition-colors">
+        تأكيد الحجز فوراً
+      </button>
+    </div>
+  </div>
+
+  <div class="card p-6 rounded-xl mt-6 w-full max-w-xl mx-auto overflow-x-auto">
+      <h3 class="text-xl font-bold text-emerald-300 mb-4">📋 قائمة الحجوزات الحالية للعيادات</h3>
+      <table class="w-full text-right border-collapse">
+          <thead>
+              <tr class="border-b border-white/20 text-gray-400 text-sm">
+                  <th class="p-3">اسم المريض</th>
+                  <th class="p-3">العيادة</th>
+                  <th class="p-3">التاريخ</th>
+                  <th class="p-3">الحالة</th>
+              </tr>
+          </thead>
+          <tbody id="bookings-table-body">
+              <tr class="border-b border-white/5 text-sm hover:bg-white/[0.02]">
+                <td class="p-3 text-gray-200">أحمد محمود</td>
+                <td class="p-3 text-emerald-400">عيادة الباطنة</td>
+                <td class="p-3 text-gray-400">2026-07-10</td>
+                <td class="p-3"><span class="bg-yellow-500/10 text-yellow-400 text-xs px-2 py-0.5 rounded">قيد الانتظار</span></td>
+              </tr>
+              <tr class="border-b border-white/5 text-sm hover:bg-white/[0.02]">
+                <td class="p-3 text-gray-200">منة الله حسين</td>
+                <td class="p-3 text-emerald-400">عيادة الجلدية</td>
+                <td class="p-3 text-gray-400">2026-07-11</td>
+                <td class="p-3"><span class="bg-green-500/10 text-green-400 text-xs px-2 py-0.5 rounded">مؤكد تلقائياً</span></td>
+              </tr>
+          </tbody>
+      </table>
+  </div>
+</section>
+
+<section id="med-directory" class="p-6 max-w-6xl mx-auto reveal">
+  <h2 class="text-3xl font-bold text-emerald-300 mb-6 border-r-4 border-emerald-500 pr-3">📖 دليل الأدوية الشامل والمعلومات الطبية</h2>
+  
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="card p-5 rounded-xl border border-white/5 relative overflow-hidden">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-2xl bg-emerald-500/10 p-2 rounded-lg text-emerald-400">💊</span>
+        <h3 class="text-lg font-bold text-white">المضادات الحيوية ومضادات الالتهاب</h3>
+      </div>
+      <p class="text-gray-400 text-xs leading-relaxed mb-4">معلومات تفصيلية عن المواد الفعالة مثل الأموكسيسيلين، دواعي الاستعمال، والجرعات الآمنة.</p>
+      <button onclick="toggleMedDetails('med-1')" class="text-emerald-400 text-xs font-bold hover:underline flex items-center gap-1">عرض التفاصيل الطبية ←</button>
+      
+      <div id="med-1" class="hidden mt-4 pt-3 border-t border-white/5 text-xs text-gray-400 space-y-1 bg-black/20 p-2 rounded">
+        <p><strong class="text-emerald-400">الاستخدام:</strong> علاج العدوى البكتيرية.</p>
+        <p><strong class="text-amber-400">تحذير:</strong> لا يستخدم بدون استشارة طبيب لتجنب مقاومة البكتيريا.</p>
+      </div>
+    </div>
+
+    <div class="card p-5 rounded-xl border border-white/5 relative overflow-hidden">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-2xl bg-emerald-500/10 p-2 rounded-lg text-emerald-400">🩸</span>
+        <h3 class="text-lg font-bold text-white">أدوية الأمراض المزمنة (الضغط والسكر)</h3>
+      </div>
+      <p class="text-gray-400 text-xs leading-relaxed mb-4">دليل شامل لأدوية تنظيم ضغط الدم ومستويات الأنسولين في الجسم مع التفاعلات الدوائية.</p>
+      <button onclick="toggleMedDetails('med-2')" class="text-emerald-400 text-xs font-bold hover:underline flex items-center gap-1">عرض التفاصيل الطبية ←</button>
+      
+      <div id="med-2" class="hidden mt-4 pt-3 border-t border-white/5 text-xs text-gray-400 space-y-1 bg-black/20 p-2 rounded">
+        <p><strong class="text-emerald-400">ملاحظة:</strong> يجب الالتزام بالمواعيد اليومية بدقة.</p>
+        <p><strong class="text-red-400">موانع الاستعمال:</strong> يمنع مضاعفة الجرعة في حال نسيانها.</p>
+      </div>
+    </div>
+
+    <div class="card p-5 rounded-xl border border-white/5 relative overflow-hidden">
+      <div class="flex items-center gap-3 mb-3">
+        <span class="text-2xl bg-emerald-500/10 p-2 rounded-lg text-emerald-400">🧠</span>
+        <h3 class="text-lg font-bold text-white">المسكنات ومضادات الروماتيزم</h3>
+      </div>
+      <p class="text-gray-400 text-xs leading-relaxed mb-4">شرح تأثير الباراسيتامول والإيبوبروفين على الجسم، والحد الأقصى للجرعات اليومية لتجنب مشاكل المعدة.</p>
+      <button onclick="toggleMedDetails('med-3')" class="text-emerald-400 text-xs font-bold hover:underline flex items-center gap-1">عرض التفاصيل الطبية ←</button>
+      
+      <div id="med-3" class="hidden mt-4 pt-3 border-t border-white/5 text-xs text-gray-400 space-y-1 bg-black/20 p-2 rounded">
+        <p><strong class="text-emerald-400">الجرعة القصوى:</strong> 4 جرام يومياً للباراسيتامول.</p>
+        <p><strong class="text-amber-400">تنبيه:</strong> يؤخذ بعد الأكل لحماية جدار المعدة.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="p-6 max-w-4xl mx-auto text-center reveal">
+  <h2 class="text-3xl font-bold text-emerald-300 mb-6 border-r-4 border-emerald-500 pr-3 text-right">📞 اتصل بنا والدعم الطبي</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div class="card p-6 rounded-xl text-right">
+      <h3 class="text-lg font-bold text-white mb-4">📍 المقر الرئيسي للمنصة</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">القاهرة، مصر — مجمع العيادات والمراكز الطبية المتكاملة.</p>
+      <p class="text-gray-400 text-sm mt-2">📧 الدعم الفني: support@pharmateam.com</p>
+      <p class="text-emerald-300 font-bold text-md mt-4">📞 الخط الساخن للطوارئ: 19999</p>
+    </div>
+    <div class="card p-6 rounded-xl text-right">
+      <h3 class="text-lg font-bold text-white mb-2">⏱️ ساعات العمل الرسمية</h3>
+      <p class="text-gray-400 text-sm mt-1">العيادات: من 12 ظهراً حتى 12 منتصف الليل.</p>
+      <p class="text-gray-400 text-sm mt-1">الصيدلية والمخزن: متوفر 24 ساعة على مدار الأسبوع.</p>
+      <div class="mt-4 pt-3 border-t border-white/5 text-center">
+        <span class="inline-block bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded text-xs font-bold">🚑 متاح استقبال حالات الحوادث الحرجة فوراً</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profile" class="p-6 max-w-6xl mx-auto flex flex-col items-center reveal">
+        <!-- حاوية الصورة الشخصية المحدثة -->
+      <div class="relative w-full md:w-44 h-44 flex-shrink-0 rounded-2xl overflow-hidden border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] group-hover:border-emerald-400 transition-colors duration-300 bg-[#0d1527] flex items-center justify-center">
+        
+        <!-- هنا تم ربط صورتك الجديدة -->
+        <img src="profile.jpg" alt="Ahmed Ayman - Project Owner" class="w-full h-full object-cover">
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-emerald-500/10 via-transparent to-transparent pointer-events-none"></div>
+      </div>
+
+    <div class="card p-6 rounded-2xl flex flex-col md:flex-row items-center gap-6 mt-4 relative overflow-hidden group shadow-[0_0_30px_rgba(16,185,129,0.05)]">
+      <div class="absolute -inset-px bg-gradient-to-r from-emerald-500/10 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+      
+      <div class="relative w-full md:w-44 h-44 flex-shrink-0 rounded-2xl overflow-hidden border border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)] group-hover:border-emerald-400 transition-colors duration-300 bg-[#0d1527] flex items-center justify-center">
+        <svg class="w-24 h-24 text-emerald-400/80 drop-shadow-[0_0_10px_rgba(52,211,153,0.4)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+          <path d="M14 4l-4 16" stroke-width="2"/>
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-t from-emerald-500/10 via-transparent to-transparent"></div>
+      </div>
+      
+      <div class="text-center md:text-right flex-1 z-10">
+        <div class="flex flex-col md:flex-row md:items-center gap-2 mb-1 justify-center md:justify-start">
+          <h3 class="text-2xl font-black text-white tracking-wide">Ahmed Ayman</h3>
+          <span class="inline-block md:inline-flex items-center bg-emerald-500/10 text-emerald-400 text-[10px] font-bold px-2 py-0.5 rounded border border-emerald-500/20 w-max mx-auto md:mx-0">Project owner</span>
+        </div>
+        <p class="text-emerald-400 text-xs font-semibold tracking-wide">Full-Stack Web Developer & System Architect</p>
+        
+        <p class="text-gray-400 text-xs mt-3 leading-relaxed font-normal">
+          طالب بكلية الحاسبات والمعلومات، متخصص في بناء وإدارة الأنظمة الطبية الذكية والمتكاملة. أمتلك خبرة في تصميم وتطوير قواعد البيانات الحية وحلول الـ Full-Stack، مع تقديم تجارب تفاعلية متميزة ومحمية بالكامل.
+        </p>
+        
+        <div class="flex flex-wrap gap-3 mt-5 justify-center md:justify-start text-xs">
+          <a href="https://www.facebook.com/share/18skxpZk34/" target="_blank" class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-blue-500 hover:shadow-[0_0_10px_rgba(59,130,246,0.3)] px-3 py-1.5 rounded-lg transition-all duration-300 font-medium">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.instagram.com/ahmedaymen_119?igsh=MTd6ejR0N3c4MGhmNQ==" target="_blank" class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-pink-500 hover:shadow-[0_0_10px_rgba(236,72,153,0.3)] px-3 py-1.5 rounded-lg transition-all duration-300 font-medium">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" w="20" h="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            Instagram
+          </a>
+          <a href="https://x.com/Ahmed2004aa" target="_blank" class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-slate-400 hover:shadow-[0_0_10px_rgba(255,255,255,0.1)] px-3 py-1.5 rounded-lg transition-all duration-300 font-medium">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            X Account
+          </a>
+          <a href="https://wa.me/201212686014" target="_blank" class="flex items-center gap-1.5 bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-green-500 hover:shadow-[0_0_10px_rgba(34,197,94,0.3)] px-3 py-1.5 rounded-lg transition-all duration-300 font-medium">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.4 0 9.786-4.393 9.79-9.793a9.721 9.721 0 0 0-2.863-6.92A9.711 9.711 0 0 0 11.308 1.15c-5.32 0-9.65 4.33-9.65 9.65 0 1.54.43 3.03 1.24 4.35l-.98 3.58 3.68-.96z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-gray-500 p-6 mt-16 border-t border-white/5 text-xs">
+© 2026 Pharma Team Platform — Designed & Developed by Ahmed Ayman
+</footer>
+
+<button id="back-to-top" class="fixed bottom-6 left-6 w-12 h-12 rounded-full bg-emerald-500 text-black font-bold hidden items-center justify-center shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all duration-300 z-50 group">
+  <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+  </svg>
+</button>
+
+<script>
+  let currentTotalSales = 1480;
+  let activeBookingsCount = 2;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadBookings();
+    revealSections();
+  });
+
+  document.getElementById('btn-submit-booking').addEventListener('click', function(e) {
+    e.preventDefault(); 
+
+    let patientName = document.getElementById('input-patient-name').value.trim();
+    let clinicName = document.getElementById('input-clinic').value;
+    let bookingDate = document.getElementById('input-date').value;
+
+    if(patientName === "" || bookingDate === "" || clinicName === "") {
+        alert("يا غالي املأ البيانات كلها الأول وماتسيبش حاجة فاضية!");
+        return;
+    }
+
+    let newBooking = {
+        name: patientName,
+        clinic: clinicName,
+        date: bookingDate
+    };
+
+    saveToLocalStorage(newBooking);
+    addBookingToTable(newBooking);
+
+    activeBookingsCount++;
+    document.getElementById('stats-bookings-count').innerText = activeBookingsCount;
+
+    alert(`🎉 تم الحجز بنجاح وإضافته للجدول! \n المريض: ${patientName}`);
+    
+    document.getElementById('input-patient-name').value = "";
+    document.getElementById('input-clinic').selectedIndex = 0;
+    document.getElementById('input-date').value = "";
+  });
+
+  function saveToLocalStorage(booking) {
+    let bookings = localStorage.getItem('bookings') === null ? [] : JSON.parse(localStorage.getItem('bookings'));
+    bookings.push(booking);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+  }
+
+  function loadBookings() {
+    let bookings = localStorage.getItem('bookings') === null ? [] : JSON.parse(localStorage.getItem('bookings'));
+    bookings.forEach(function(booking) {
+        addBookingToTable(booking);
+    });
+    activeBookingsCount += bookings.length;
+    document.getElementById('stats-bookings-count').innerText = activeBookingsCount;
+  }
+
+  function addBookingToTable(booking) {
+    const tableBody = document.getElementById('bookings-table-body');
+    if(tableBody) {
+        const row = document.createElement('tr');
+        row.className = "border-b border-white/5 hover:bg-white/[0.02] transition-colors text-sm";
+        
+        row.innerHTML = `
+            <td class="p-3 text-gray-200">${booking.name}</td>
+            <td class="p-3 text-emerald-400">${booking.clinic}</td>
+            <td class="p-3 text-gray-400">${booking.date}</td>
+            <td class="p-3"><span class="bg-emerald-500/10 text-emerald-400 text-xs px-2 py-0.5 rounded">مؤكد</span></td>
+        `;
+        tableBody.appendChild(row);
+    }
+  }
+
+  function toggleMedDetails(id) {
+    const details = document.getElementById(id);
+    if(details.classList.contains('hidden')) {
+      details.classList.remove('hidden');
+    } else {
+      details.classList.add('hidden');
+    }
+  }
+
+  function sellProduct(price) {
+    currentTotalSales += price;
+    document.getElementById('stats-sales').innerText = currentTotalSales.toLocaleString() + " ج.م";
+    alert(`تمت عملية البيع! الإيرادات الإجمالية للمنصة الآن: ${currentTotalSales} ج.م`);
+  }
+
+  function filterPharmacy(category) {
+    const items = document.querySelectorAll('.item-product');
+    const buttons = ['all', 'meds', 'cosmetics'];
+    
+    buttons.forEach(btn => {
+      const el = document.getElementById('btn-' + btn);
+      if(el) {
+        if(btn === category) {
+          el.className = "bg-emerald-500 text-black px-3 py-1.5 rounded font-bold transition-all";
+        } else {
+          el.className = "bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded transition-all text-gray-300";
+        }
+      }
+    });
+
+    items.forEach(item => {
+      if(category === 'all' || item.getAttribute('data-category') === category) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  function searchPharmacy() {
+    const query = document.getElementById('pharmacy-search').value.toLowerCase();
+    const items = document.querySelectorAll('.item-product');
+
+    items.forEach(item => {
+      const name = item.querySelector('.product-name').innerText.toLowerCase();
+      if(name.includes(query)) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  const backToTopBtn = document.getElementById('back-to-top');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      backToTopBtn.style.display = 'flex';
+    } else {
+      backToTopBtn.style.display = 'none';
+    }
+
+    revealSections();
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('header nav a');
+    let currentSectionId = '';
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 150;
+      if (window.scrollY >= sectionTop) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.className = "relative pb-1 text-gray-400 hover:text-white transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-0 after:bg-emerald-400 after:transition-all after:duration-300 hover:after:w-full hover:after:shadow-[0_0_8px_#10b981]";
+      if (link.getAttribute('href') === `#${currentSectionId}`) {
+        link.className = "relative pb-1 text-emerald-400 transition-all duration-300 after:absolute after:bottom-0 after:right-0 after:h-[2px] after:w-full after:bg-emerald-400 after:shadow-[0_0_8px_#10b981]";
+      }
+    });
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function revealSections() {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(reveal => {
+      const windowHeight = window.innerHeight;
+      const revealTop = reveal.getBoundingClientRect().top;
+      const revealPoint = 100;
+      if (revealTop < windowHeight - revealPoint) {
+        reveal.classList.add('active');
+      }
+    });
+  }
+</script>
+</body>
+</html>
